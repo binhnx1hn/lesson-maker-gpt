@@ -1,0 +1,164 @@
+{
+  "lesson": {
+    "title": "Growth Mindset Fundamentals",
+    "short_title": "Growth Mindset",
+    "description": "Learn the power of believing you can improve through effort and practice.",
+    "difficulty_level": "easy",
+    "estimated_minutes": 10,
+    "xp_reward": 120,
+    "character": "zappico",
+    "order": 1,
+    "lesson_type": "lesson",
+    "badge_reward": "growth_badge",
+    "items_reward": []
+  },
+  "steps": [
+    {
+      "title": "Welcome to Growth Mindset",
+      "message": "Hi! Let's explore the power of growth mindset.",
+      "step_number": 0,
+      "step_type": "intro",
+      "difficulty_level": "easy",
+      "content": {
+        "correct_feedback": "Great start — let's build your mindset."
+      },
+      "xp_reward": 0
+    },
+    {
+      "title": "What is Growth Mindset?",
+      "message": "Growth mindset means believing your abilities can be developed.",
+      "step_number": 1,
+      "step_type": "teach",
+      "difficulty_level": "easy",
+      "content": {
+        "teaching_points": [
+          "Abilities can grow with effort and strategies.",
+          "Challenges are opportunities to learn, not threats."
+        ]
+      },
+      "xp_reward": 15
+    },
+    {
+      "title": "True or False?",
+      "message": "Can you improve your skills with practice?",
+      "step_number": 2,
+      "step_type": "true_false",
+      "difficulty_level": "easy",
+      "content": {
+        "question": "True or False: You can improve your intelligence through hard work and practice.",
+        "answer": true,
+        "correct_feedback": "Exactly — effort rewires your brain over time.",
+        "wrong_feedback": "Actually, research shows abilities can grow with practice."
+      },
+      "xp_reward": 15
+    },
+    {
+      "title": "Choose the Growth Mindset",
+      "message": "Which statement shows a growth mindset?",
+      "step_number": 3,
+      "step_type": "choice",
+      "difficulty_level": "easy",
+      "content": {
+        "question": "Which is a growth mindset statement?",
+        "options": [
+          {"id": "a", "text": "I can't do this yet, but I can learn.", "is_correct": true},
+          {"id": "b", "text": "I'm just not smart enough.", "is_correct": false},
+          {"id": "c", "text": "I'll never be good at this.", "is_correct": false}
+        ],
+        "correct_feedback": "Yes — 'yet' is the hallmark of growth mindset.",
+        "wrong_feedback": {"hint": "Look for language that leaves room to improve."}
+      },
+      "xp_reward": 15
+    },
+    {
+      "title": "Match Fixed vs Growth Mindset",
+      "message": "Connect the statements to their mindset type.",
+      "step_number": 4,
+      "step_type": "match_pairs",
+      "difficulty_level": "medium",
+      "content": {
+        "instruction": "Drag or match each phrase to the right mindset.",
+        "pairs": [
+          {"id": "1", "left": "I can't do this", "right": "Fixed mindset"},
+          {"id": "2", "left": "I can't do this yet", "right": "Growth mindset"}
+        ],
+        "correct_feedback": "Perfect pairing.",
+        "wrong_feedback": "Try again — fixed avoids effort; growth embraces it."
+      },
+      "xp_reward": 15
+    },
+    {
+      "title": "Effort and Growth Quiz",
+      "message": "Test your understanding of effort and growth.",
+      "step_number": 5,
+      "step_type": "quiz",
+      "difficulty_level": "medium",
+      "content": {
+        "text": "Why is effort important for growth?",
+        "options": [
+          {"id": "a", "text": "Because effort strengthens learning pathways in your brain", "is_correct": true},
+          {"id": "b", "text": "Because you have to try", "is_correct": false},
+          {"id": "c", "text": "Because teachers expect it", "is_correct": false}
+        ],
+        "answer": "a",
+        "correct_feedback": "Right — effort builds skill over time."
+      },
+      "xp_reward": 15
+    },
+    {
+      "title": "Brain Training Scenario",
+      "message": "What would you do in this situation?",
+      "step_number": 6,
+      "step_type": "scenario",
+      "difficulty_level": "medium",
+      "content": {
+        "situation": "You're struggling with a challenging problem.",
+        "text": "What is the most growth-minded response?",
+        "options": [
+          {"id": "a", "text": "Keep trying and ask for help", "is_correct": true},
+          {"id": "b", "text": "Give up because it is too hard", "is_correct": false},
+          {"id": "c", "text": "Avoid it entirely", "is_correct": false}
+        ],
+        "correct_feedback": "Great choice — persistence plus support wins.",
+        "wrong_feedback": {"hint": "Growth mindset seeks strategies and help."}
+      },
+      "xp_reward": 15
+    },
+    {
+      "title": "Reflect on Your Growth",
+      "message": "Think about your own learning journey.",
+      "step_number": 7,
+      "step_type": "reflection",
+      "difficulty_level": "medium",
+      "content": {
+        "prompt": "What is one skill you have improved through practice?",
+        "correct_feedback": "Reflection helps cement a growth mindset."
+      },
+      "xp_reward": 15
+    },
+    {
+      "title": "Your Power Affirmation",
+      "message": "Say your commitment out loud.",
+      "step_number": 8,
+      "step_type": "affirmation",
+      "difficulty_level": "easy",
+      "content": {
+        "text": "I can improve my skills through effort and practice.",
+        "instruction": "Repeat this affirmation confidently.",
+        "correct_feedback": "Powerful — carry that energy forward."
+      },
+      "xp_reward": 15
+    },
+    {
+      "title": "Amazing Work!",
+      "message": "You have completed this lesson on growth mindset.",
+      "step_number": 9,
+      "step_type": "completion",
+      "difficulty_level": "easy",
+      "content": {
+        "correct_feedback": "Lesson complete — keep growing every day."
+      },
+      "xp_reward": 0
+    }
+  ]
+}
