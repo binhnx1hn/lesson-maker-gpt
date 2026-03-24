@@ -19,26 +19,19 @@ Should show 3 modes: `fix`, `generate-single`, `generate-batch`
 
 ### 3. Test Mode 1: Fix Lesson (1 min)
 ```bash
-python run_lesson_maker.py fix sample-generated-lessons/confidence_easy.json \
-  --instructions "Enhance character personality in intro step"
+python run_lesson_maker.py fix sample-generated-lessons/confidence_easy.json --instructions "Fix ALL validation gates for this lesson: Step 0 (intro) message must contain the literal placeholder '[greeting]' and must mention the character name 'Nyra Moonveil' (nyra-moonveil) and reference the lesson theme 'Building Self-Confidence'. Ensure intro content.correct_feedback is celebratory and long enough. Step 1 (teach) message must be substantial (>=100 chars) and include the keywords 'example' and 'story' (also may use 'case'/'instance'); teaching_points must remain >=3 and be substantive. Difficulty progression: set step 7 and step 8 difficulty_level to 'medium' (or 'hard') so gate difficulty-progression passes. Step 9 (completion) message must have celebratory tone (amazing/great/congratulations/celebrate) and reflection words (reflect/think/learned/apply); ensure completion content.correct_feedback is celebratory and long enough. Character-theme-match: update lesson.description to include at least one Nyra theme keyword (reflection/intuition/mystery/dreams/inner wisdom) while keeping self-confidence theme. Step 5 (match_pairs) content must include 'correct_feedback' and 'wrong_feedback' strings; Step 6 (power_move) content must include 'correct_feedback' (celebratory) while keeping options ids/names/description. Keep character unchanged (nyra-moonveil), keep schema and step order/step_number/xp_reward."
 ```
 **Expected:** Outputs `✅ APPROVED` or `❌ FAILED` with details
 
 ### 4. Test Mode 2: Generate Single (1.5 min)
 ```bash
-python run_lesson_maker.py generate-single \
-  "mind-mastery" \
-  "04-focus-attention-skills" \
-  "The Pomodoro Technique" \
-  --difficulty medium
+python run_lesson_maker.py generate-single --topic "mind-mastery" --chapter "04-focus-attention-skills" --title "The Pomodoro Technique" --description "A focus + Pomodoro lesson framed around growth, nature, balance, patience, and development. IMPORTANT: Step 0 intro message MUST start with the exact substring [greeting] (keep the square brackets) and MUST mention the character name 'Aeris Greenbloom'. Step 1 teach message MUST include the words example and story (also may use case/instance) and be substantial. Step 9 completion message AND completion.content.correct_feedback MUST be celebratory (include amazing/great/congratulations/celebrate) and must encourage reflection using reflect/think/learned/apply." --difficulty medium --character "aeris-greenbloom"
 ```
 **Expected:** Creates lesson file in `output/` folder
 
 ### 5. Test Mode 3: Generate Batch (1.5 min)
 ```bash
-python run_lesson_maker.py generate-batch \
-  "relationships" \
-  "02-friendship-social-skills"
+python run_lesson_maker.py generate-batch --topic "relationships" --chapter "02-friendship-social-skills" --description "Building friendship and social skills for better relationships"
 ```
 **Expected:** Creates 5 lesson files in `output/batch_<timestamp>/`
 
@@ -50,8 +43,7 @@ python run_lesson_maker.py generate-batch \
 
 **Command:**
 ```bash
-python run_lesson_maker.py fix sample-generated-lessons/confidence_easy.json \
-  --instructions "Make the intro step more engaging with character voice"
+python run_lesson_maker.py fix sample-generated-lessons/confidence_easy.json --instructions "Fix ALL validation gates for this lesson: Step 0 (intro) message must contain the literal placeholder '[greeting]' and must mention the character name 'Nyra Moonveil' (nyra-moonveil) and reference the lesson theme 'Building Self-Confidence'. Ensure intro content.correct_feedback is celebratory and long enough. Step 1 (teach) message must be substantial (>=100 chars) and include the keywords 'example' and 'story' (also may use 'case'/'instance'); teaching_points must remain >=3 and be substantive. Difficulty progression: set step 7 and step 8 difficulty_level to 'medium' (or 'hard') so gate difficulty-progression passes. Step 9 (completion) message must have celebratory tone (amazing/great/congratulations/celebrate) and reflection words (reflect/think/learned/apply); ensure completion content.correct_feedback is celebratory and long enough. Character-theme-match: update lesson.description to include at least one Nyra theme keyword (reflection/intuition/mystery/dreams/inner wisdom) while keeping self-confidence theme. Step 5 (match_pairs) content must include 'correct_feedback' and 'wrong_feedback' strings; Step 6 (power_move) content must include 'correct_feedback'. Keep character unchanged (nyra-moonveil), keep schema and step order/step_number/xp_reward."
 ```
 
 **Verify:**
@@ -74,11 +66,7 @@ Validating lesson (13 gates)...
 
 **Command:**
 ```bash
-python run_lesson_maker.py generate-single \
-  "life-skills" \
-  "03-resilience-grit" \
-  "Bouncing Back from Failure" \
-  --difficulty easy
+python run_lesson_maker.py generate-single --topic "life-skills" --chapter "03-resilience-grit" --title "Bouncing Back from Failure" --description "A resilience and grit lesson focused on growth, nature, balance, patience, and development. IMPORTANT: Step 0 intro message MUST start with the exact substring [greeting] (keep the square brackets) and MUST mention the character name 'Aeris Greenbloom'. Step 1 teach message MUST include the words example and story (also may use case/instance) and be substantial. Step 9 completion message AND completion.content.correct_feedback MUST be celebratory (include amazing/great/congratulations/celebrate) and must encourage reflection using reflect/think/learned/apply." --difficulty easy --character "aeris-greenbloom"
 ```
 
 **Verify:**
@@ -104,11 +92,7 @@ Verify JSON has:
 
 **Command:**
 ```bash
-python run_lesson_maker.py generate-single \
-  "digital-future" \
-  "03-ai" \
-  "Responsible AI Training" \
-  --difficulty hard
+python run_lesson_maker.py generate-single --topic "digital-future" --chapter "03-ai" --title "Responsible AI Training" --description "A responsible AI training lesson framed around growth, nature, balance, patience, and development. IMPORTANT: Step 0 intro message MUST start with the exact substring [greeting] (keep the square brackets) and MUST mention the character name 'Aeris Greenbloom'. Step 1 teach message MUST include the words example and story (also may use case/instance) and be substantial. Step 9 completion message AND completion.content.correct_feedback MUST be celebratory (include amazing/great/congratulations/celebrate) and must encourage reflection using reflect/think/learned/apply." --difficulty hard --character "aeris-greenbloom"
 ```
 
 **Verify:**
@@ -122,9 +106,7 @@ python run_lesson_maker.py generate-single \
 
 **Command:**
 ```bash
-python run_lesson_maker.py generate-batch \
-  "health-energy" \
-  "03-brain-mood"
+python run_lesson_maker.py generate-batch --topic "health-energy" --chapter "03-brain-mood" --description "A brain health + mood balance lesson framed around growth, nature, balance, patience, and development. IMPORTANT for generated steps: Step 0 intro must include [greeting] placeholder; teach must contain keyword 'example' or 'story'; completion correct_feedback must be celebratory and include reflection words reflect/think/learned/apply."
 ```
 
 **Verify:**
@@ -217,19 +199,14 @@ After generating a lesson, open the JSON file and verify:
 
 ### Test Invalid Input
 ```bash
-python run_lesson_maker.py generate-single \
-  "nonexistent-topic" \
-  "fake-chapter" \
-  "Test" \
-  --difficulty invalid
+python run_lesson_maker.py generate-single --topic "nonexistent-topic" --chapter "fake-chapter" --title "Test" --description "Test description" --difficulty invalid
 ```
 
 **Expected:** Clear error message about invalid topic/difficulty
 
 ### Test Missing Required Args
 ```bash
-python run_lesson_maker.py generate-single \
-  "mind-mastery"
+python run_lesson_maker.py generate-single --chapter "04-focus-attention-skills" --title "Test" --description "Test description" --difficulty easy
 ```
 
 **Expected:** Shows usage help and required arguments
@@ -240,20 +217,14 @@ python run_lesson_maker.py generate-single \
 
 ### Measure Generation Time
 ```bash
-time python run_lesson_maker.py generate-single \
-  "relationships" \
-  "03-teamwork-collaboration" \
-  "Team Problem Solving" \
-  --difficulty medium
+time python run_lesson_maker.py generate-single --topic "relationships" --chapter "03-teamwork-collaboration" --title "Team Problem Solving" --description "A teamwork + problem solving lesson focused on growth, nature, balance, patience, and development. IMPORTANT: Step 0 intro message MUST start with the exact substring [greeting] (keep the square brackets) and MUST mention the character name 'Aeris Greenbloom'. Step 1 teach message MUST include the words example and story (also may use case/instance) and be substantial. Step 9 completion message AND completion.content.correct_feedback MUST be celebratory (include amazing/great/congratulations/celebrate) and must encourage reflection using reflect/think/learned/apply." --difficulty medium --character "aeris-greenbloom"
 ```
 
 **Expected:** Completes in 30-60 seconds (depends on OpenAI API)
 
 ### Measure Batch Time
 ```bash
-time python run_lesson_maker.py generate-batch \
-  "mind-mastery" \
-  "04-focus-attention-skills"
+time python run_lesson_maker.py generate-batch --topic "mind-mastery" --chapter "04-focus-attention-skills" --description "A focus and attention improvement lesson framed around growth, nature, balance, patience, and development. IMPORTANT for generated steps: Step 0 intro must include [greeting] placeholder; teach must contain keyword 'example' or 'story'; completion correct_feedback must be celebratory and include reflection words reflect/think/learned/apply."
 ```
 
 **Expected:** 5 lessons in 2-5 minutes

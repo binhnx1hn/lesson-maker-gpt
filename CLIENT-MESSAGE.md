@@ -123,7 +123,7 @@ To make sure everything is perfect for your use case, please answer these 8 ques
 
 1. Install Python packages: `pip install -r requirements.txt`
 2. Add OpenAI API key to `.env` file
-3. Run: `python run_lesson_maker.py generate-single mind-mastery "04-focus-attention-skills" "The Pomodoro Technique" --difficulty medium`
+3. Run: `python run_lesson_maker.py generate-single --topic "mind-mastery" --chapter "04-focus-attention-skills" --title "The Pomodoro Technique" --description "A focus lesson that uses practical Pomodoro examples and a celebratory wrap-up." --difficulty medium --character "aeris-greenbloom"`
 4. Check output in `output/` folder
 5. Done! 🎉
 

@@ -24,11 +24,7 @@ python run_lesson_maker.py --help
 
 ### 4. Generate Your First Lesson
 ```bash
-python run_lesson_maker.py generate-single \
-  "mind-mastery" \
-  "04-focus-attention-skills" \
-  "The Pomodoro Technique" \
-  --difficulty medium
+python run_lesson_maker.py generate-single --topic "mind-mastery" --chapter "04-focus-attention-skills" --title "The Pomodoro Technique" --description "A focus lesson that uses practical Pomodoro examples and a celebratory wrap-up." --difficulty medium --character "aeris-greenbloom"
 ```
 
 Done! Check `output/` folder for your lesson.
@@ -68,24 +64,17 @@ Done! Check `output/` folder for your lesson.
 
 ### Generate Single Lesson
 ```bash
-python run_lesson_maker.py generate-single \
-  relationships \
-  "02-friendship-social-skills" \
-  "Making New Friends" \
-  --difficulty easy
+python run_lesson_maker.py generate-single --topic "relationships" --chapter "02-friendship-social-skills" --title "Making New Friends" --description "A friendship lesson with concrete examples, character voice, and clear completion reflection." --difficulty easy --character "aeris-greenbloom"
 ```
 
 ### Generate 5 Lessons (Batch)
 ```bash
-python run_lesson_maker.py generate-batch \
-  health-energy \
-  "03-brain-mood"
+python run_lesson_maker.py generate-batch --topic "health-energy" --chapter "03-brain-mood" --description "Brain and mood strategies with character-driven lesson ideas for kids."
 ```
 
 ### Fix Existing Lesson
 ```bash
-python run_lesson_maker.py fix output/lesson_*.json \
-  "Add more character personality to the intro"
+python run_lesson_maker.py fix sample-generated-lessons/confidence_easy.json --instructions "Fix all validation gates: intro must include literal [greeting] and character name, teach must include example/story, completion feedback must be celebratory, and preserve schema."
 ```
 
 ---

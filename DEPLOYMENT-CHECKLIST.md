@@ -20,9 +20,9 @@
 
 ## Verification Steps (Client Should Do)
 
-- [ ] Run fix mode: `python run_lesson_maker.py fix sample-generated-lessons/confidence_easy.json "test fix"`
-- [ ] Run single mode: `python run_lesson_maker.py generate-single mind-mastery "04-focus-attention-skills" "Test Lesson" --difficulty easy`
-- [ ] Run batch mode: `python run_lesson_maker.py generate-batch relationships "02-friendship-social-skills"`
+- [ ] Run fix mode: `python run_lesson_maker.py fix sample-generated-lessons/confidence_easy.json --instructions "Fix intro/teach/completion quality issues and preserve schema"`
+- [ ] Run single mode: `python run_lesson_maker.py generate-single --topic "mind-mastery" --chapter "04-focus-attention-skills" --title "Test Lesson" --description "A focused lesson with examples and celebratory completion." --difficulty easy --character "aeris-greenbloom"`
+- [ ] Run batch mode: `python run_lesson_maker.py generate-batch --topic "relationships" --chapter "02-friendship-social-skills" --description "Building friendship and social skills for better relationships."`
 - [ ] Verify output files created in `output/`
 - [ ] Spot-check generated lesson for quality
 

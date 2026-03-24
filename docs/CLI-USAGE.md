@@ -7,19 +7,13 @@
 python run_lesson_maker.py --help
 
 # Generate a single lesson
-python run_lesson_maker.py generate-single \
-  --topic "mind-mastery/confidence" \
-  --title "Building Confidence" \
-  --difficulty easy
+python run_lesson_maker.py generate-single --topic "mind-mastery" --chapter "04-focus-attention-skills" --title "Building Confidence" --description "A confidence lesson with examples and reflective completion." --difficulty easy --character "aeris-greenbloom"
 
 # Generate 5 lessons in a batch
-python run_lesson_maker.py generate-batch \
-  --topic "mind-mastery/confidence"
+python run_lesson_maker.py generate-batch --topic "mind-mastery" --chapter "04-focus-attention-skills" --description "Focus and attention improvement strategies for kids."
 
 # Fix an existing lesson
-python run_lesson_maker.py fix \
-  --input output/my-lesson.json \
-  --instructions "Make step 1 more character-specific"
+python run_lesson_maker.py fix output/my-lesson.json --instructions "Make step 1 more character-specific"
 ```
 
 ## Commands
@@ -29,30 +23,24 @@ python run_lesson_maker.py fix \
 **Purpose:** Generate one lesson for a specific topic.
 
 ```bash
-python run_lesson_maker.py generate-single \
-  --topic "mind-mastery/confidence" \
-  --title "Building Confidence" \
-  [--description "Optional hook/description"] \
-  [--difficulty easy|medium|hard] \
-  [--character ironclad] \
-  [--output output/my-lesson.json]
+python run_lesson_maker.py generate-single --topic "mind-mastery" --chapter "04-focus-attention-skills" --title "Building Confidence" --description "A confidence lesson with examples and reflective completion." --difficulty easy [--character ironclad]
 ```
 
 **Parameters:**
-- `--topic` (required): Topic path (e.g., `"mind-mastery/confidence"`)
+- `--topic` (required): Topic slug (e.g., `"mind-mastery"`)
+- `--chapter` (required): Chapter slug/title (e.g., `"04-focus-attention-skills"`)
 - `--title` (required): Lesson title (2-6 words)
-- `--description` (optional): Hook/description for the lesson
-- `--difficulty` (optional): `easy`, `medium`, or `hard` (default: `medium`)
+- `--description` (required): Hook/description for the lesson
+- `--difficulty` (required): `easy`, `medium`, or `hard`
 - `--character` (optional): Character slug (randomly selected if not provided)
-- `--output` (optional): Output file path (default: `output/lesson_TIMESTAMP.json`)
 
 **Output:**
 ```
-✓ Lesson generated successfully
-  XP Reward: 100
-  Character: ironclad
-  Steps: 10
-  Saved to: output/lesson_20260323_123456.json
+{
+  "mode": "generate-single",
+  "status": "APPROVED",
+  "output_file": "output/lesson_<timestamp>.json"
+}
 ```
 
 ### 2. Generate Batch (5 Lessons)
@@ -60,29 +48,22 @@ python run_lesson_maker.py generate-single \
 **Purpose:** Generate 5 distinct lessons for the same chapter.
 
 ```bash
-python run_lesson_maker.py generate-batch \
-  --topic "mind-mastery/confidence" \
-  [--description "Confidence unit chapter"] \
-  [--difficulty easy|medium|hard] \
-  [--count 5] \
-  [--output-dir output/]
+python run_lesson_maker.py generate-batch --topic "mind-mastery" --chapter "04-focus-attention-skills" --description "Focus and attention improvement strategies for kids." [--count 5]
 ```
 
 **Parameters:**
 - `--topic` (required): Topic path
-- `--description` (optional): Chapter description/hook
-- `--difficulty` (optional): `easy`, `medium`, or `hard`
+- `--chapter` (required): Chapter slug/title
+- `--description` (required): Chapter description/hook
 - `--count` (optional): Number of lessons (default: 5)
-- `--output-dir` (optional): Output directory (default: `output/`)
 
 **Output:**
 ```
-Generating 5 lessons for: mind-mastery/confidence
-Generating lesson 1/5: Building Confidence...
-Generating lesson 2/5: Overcoming Self-Doubt...
-...
-✓ All 5 lessons generated successfully
-  Saved to: output/batch_20260323_123456/
+{
+  "mode": "generate-batch",
+  "status": "APPROVED",
+  "output_dir": "output/batch_<timestamp>/"
+}
 ```
 
 ### 3. Fix Existing Lesson
@@ -90,25 +71,20 @@ Generating lesson 2/5: Overcoming Self-Doubt...
 **Purpose:** Apply fixes to an existing lesson JSON file.
 
 ```bash
-python run_lesson_maker.py fix \
-  --input output/my-lesson.json \
-  --instructions "Make step 1 more engaging, add more character voice" \
-  [--output output/my-lesson-fixed.json]
+python run_lesson_maker.py fix output/my-lesson.json --instructions "Make step 1 more engaging, add more character voice"
 ```
 
 **Parameters:**
-- `--input` (required): Path to existing lesson JSON
+- `lesson_path` (required): Path to existing lesson JSON
 - `--instructions` (required): Describe what needs to be fixed
-- `--output` (optional): Output file path (default: appends `-fixed` to input)
 
 **Output:**
 ```
-Fixing lesson: My Lesson Title
-  Instructions: Make step 1 more engaging...
-  
-✓ Lesson fixed successfully
-  Validation: PASS (10 steps, all constraints met)
-  Saved to: output/my-lesson-fixed.json
+{
+  "mode": "fix",
+  "status": "APPROVED",
+  "output_file": "output/fixed_lesson_<timestamp>.json"
+}
 ```
 
 ## Examples
@@ -116,11 +92,7 @@ Fixing lesson: My Lesson Title
 ### Example 1: Generate an Easy Confidence Lesson
 
 ```bash
-python run_lesson_maker.py generate-single \
-  --topic "mind-mastery/confidence" \
-  --title "My First Steps to Confidence" \
-  --difficulty easy \
-  --description "Learn how small steps build big confidence"
+python run_lesson_maker.py generate-single --topic "mind-mastery" --chapter "04-focus-attention-skills" --title "My First Steps to Confidence" --description "Learn how small steps build big confidence with practical examples." --difficulty easy --character "aeris-greenbloom"
 ```
 
 **Output Location:** `output/lesson_*.json`
@@ -128,11 +100,7 @@ python run_lesson_maker.py generate-single \
 ### Example 2: Generate 3 Medium-Difficulty Resilience Lessons
 
 ```bash
-python run_lesson_maker.py generate-batch \
-  --topic "mind-mastery/resilience" \
-  --difficulty medium \
-  --count 3 \
-  --description "Building bounce-back skills"
+python run_lesson_maker.py generate-batch --topic "mind-mastery" --chapter "03-resilience-grit" --description "Building bounce-back skills for kids." --count 3
 ```
 
 **Output Location:** `output/batch_*/`
@@ -140,9 +108,7 @@ python run_lesson_maker.py generate-batch \
 ### Example 3: Fix Character Voice in a Lesson
 
 ```bash
-python run_lesson_maker.py fix \
-  --input output/lesson_12345.json \
-  --instructions "Make the character's voice more consistent throughout. Use ironclad's confident, direct style in all messages"
+python run_lesson_maker.py fix output/lesson_12345.json --instructions "Make the character's voice more consistent throughout. Use ironclad's confident, direct style in all messages"
 ```
 
 ## Output Files
@@ -164,7 +130,7 @@ All generated lessons are JSON files in the `output/` directory with this struct
     {
       "step_number": 0,
       "step_type": "intro",
-      "message": "[Hello! I'm ironclad...]",
+      "message": "[greeting] I'm ironclad...",
       "content": {...},
       "xp_reward": 0
     },

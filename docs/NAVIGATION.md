@@ -114,19 +114,13 @@ From root directory:
 python run_lesson_maker.py --help
 
 # Generate single lesson
-python run_lesson_maker.py generate-single \
-  --topic "mind-mastery/confidence" \
-  --title "Building Confidence" \
-  --difficulty easy
+python run_lesson_maker.py generate-single --topic "mind-mastery" --chapter "04-focus-attention-skills" --title "Building Confidence" --description "A confidence lesson with examples and reflective completion." --difficulty easy --character "aeris-greenbloom"
 
 # Generate batch (5 lessons)
-python run_lesson_maker.py generate-batch \
-  --topic "mind-mastery/confidence"
+python run_lesson_maker.py generate-batch --topic "mind-mastery" --chapter "04-focus-attention-skills" --description "Focus and attention improvement strategies for kids."
 
 # Fix existing lesson
-python run_lesson_maker.py fix \
-  --input output/lesson.json \
-  --instructions "Make step 1 more engaging"
+python run_lesson_maker.py fix output/lesson.json --instructions "Make step 1 more engaging"
 ```
 
 See [`docs/CLI-USAGE.md`](../docs/CLI-USAGE.md) for detailed examples.

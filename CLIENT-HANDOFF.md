@@ -23,20 +23,13 @@ A complete lesson generation tool with:
 pip install -r requirements.txt
 
 # Generate single lesson
-python run_lesson_maker.py generate-single \
-  mind-mastery \
-  "04-focus-attention-skills" \
-  "The Pomodoro Technique" \
-  --difficulty medium
+python run_lesson_maker.py generate-single --topic "mind-mastery" --chapter "04-focus-attention-skills" --title "The Pomodoro Technique" --description "A focus lesson that uses practical Pomodoro examples and a celebratory wrap-up." --difficulty medium --character "aeris-greenbloom"
 
 # Generate 5 lessons (batch)
-python run_lesson_maker.py generate-batch \
-  relationships \
-  "02-friendship-social-skills"
+python run_lesson_maker.py generate-batch --topic "relationships" --chapter "02-friendship-social-skills" --description "Building friendship and social skills for better relationships."
 
 # Fix existing lesson
-python run_lesson_maker.py fix path/to/lesson.json \
-  "Add more character personality to intro"
+python run_lesson_maker.py fix sample-generated-lessons/confidence_easy.json --instructions "Fix all validation gates: intro must include literal [greeting] and character name, teach must include example/story, completion feedback must be celebratory, and preserve schema."
 ```
 
 ### Full Documentation
